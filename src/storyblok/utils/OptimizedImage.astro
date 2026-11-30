@@ -1,0 +1,13 @@
+---
+// Wrapper around astro:assets Image.
+//
+// @astrojs/vercel defaults every image to quality 100 when none is provided,
+// which can prevent Vercel from serving a modern format when the re-encoded
+// image would not be smaller than the source. This wrapper keeps quality at a
+// sensible default (80) unless a component explicitly overrides it.
+import { Image as AstroImage } from 'astro:assets'
+
+const { quality = 80, ...props } = Astro.props
+---
+
+<AstroImage {...props} quality={quality} />

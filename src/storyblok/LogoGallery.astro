@@ -2,7 +2,7 @@
 import { storyblokEditable } from '@storyblok/astro'
 import RichText from './utils/RichText.astro'
 import InlineSvg from './utils/InlineSvg.astro'
-import { Image } from 'astro:assets'
+import Image from './utils/OptimizedImage.astro'
 
 const { blok } = Astro.props
 
@@ -25,6 +25,7 @@ blok.logos?.map((item) => (item.isSvg = item.filename.endsWith('.svg')))
               alt={logo.alt}
               class="rounded-[var(--radius-box)]"
               layout="constrained"
+              sizes="(min-width: 1024px) 96px, (min-width: 768px) 80px, 64px"
               inferSize
             />
           )}

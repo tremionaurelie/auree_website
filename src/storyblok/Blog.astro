@@ -1,7 +1,7 @@
 ---
 import { storyblokEditable } from '@storyblok/astro'
 import StoryblokComponent from '@storyblok/astro/StoryblokComponent.astro'
-import { Image } from 'astro:assets'
+import Image from './utils/OptimizedImage.astro'
 import RichText from './utils/RichText.astro'
 
 const { blok } = Astro.props
@@ -20,6 +20,7 @@ const { blok } = Astro.props
                 class="shadow rounded-[var(--radius-box)] aspect-[4/3] object-cover object-center w-full"
                 priority
                 layout="constrained"
+                sizes="(min-width: 1024px) 66vw, 100vw"
                 inferSize
               />
             </div>

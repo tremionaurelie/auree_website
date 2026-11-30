@@ -2,7 +2,7 @@
 import { storyblokEditable } from '@storyblok/astro'
 import RichText from './utils/RichText.astro'
 import Heading from './utils/Heading.astro'
-import { Image } from 'astro:assets'
+import Image from './utils/OptimizedImage.astro'
 import InlineSvg from './utils/InlineSvg.astro'
 const { blok } = Astro.props
 ---
@@ -27,6 +27,7 @@ const { blok } = Astro.props
             src={blok.image.filename}
             alt={blok.image.alt}
             priority={blok.image.loading === 'eager' ? true : false}
+            sizes="(min-width: 1024px) 50vw, 100vw"
             inferSize
           />
         </div>
@@ -46,7 +47,7 @@ const { blok } = Astro.props
                       <div class="shrink-0 size-5">
                         {item.image.filename.endsWith('.svg') && <InlineSvg src={item.image.filename} />}
                         {!item.image.filename.endsWith('.svg') && (
-                          <NetlifyImage src={item.image.filename} alt={item.image.alt} />
+                          <Image src={item.image.filename} alt={item.image.alt} width={20} height={20} class="size-5" />
                         )}
                       </div>
                     )}

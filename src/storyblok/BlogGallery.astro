@@ -3,7 +3,7 @@ import { storyblokEditable } from '@storyblok/astro'
 import RichText from './utils/RichText.astro'
 import { useStoryblokApi } from '@storyblok/astro'
 import isPreview from '../utils/isPreview'
-import { Image } from 'astro:assets';
+import Image from './utils/OptimizedImage.astro'
 
 const { blok } = Astro.props
 
@@ -19,7 +19,6 @@ const { data } = await storyblokApi.get('cdn/stories/', {
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
     <div class="max-w-xl lg:text-balance">
       {blok.title && <RichText content={blok.title} />}
-      
     </div>
     <div class="relative flex flex-col gap-12 lg:col-span-2">
       {
@@ -33,6 +32,7 @@ const { data } = await storyblokApi.get('cdn/stories/', {
                   class="absolute inset-0 object-cover size-full rounded-[var(--radius-box)]"
                   priority={index === 0 ? true : false}
                   layout="constrained"
+                  sizes="(min-width: 1024px) 256px, 100vw"
                   inferSize
                 />
               )}
@@ -51,13 +51,19 @@ const { data } = await storyblokApi.get('cdn/stories/', {
               </div>
               <div class="relative flex items-center mt-4 gap-x-4">
                 <div>
-                  {article.content?.author && <h3 class="text-base font-medium text-base-900">{article.content.author}</h3>}
+                  {article.content?.author && (
+                    <h3 class="text-base font-medium text-base-900">{article.content.author}</h3>
+                  )}
                   <div>
                     {article.content.creationDate && (
-                      <span class="sr-only">{new Date(article.content.creationDate).toLocaleDateString()}</span>
-                      <p class="text-sm font-bold uppercase text-accent">
-                        <time datetime={article.content.creationDate}>{new Date(article.content.creationDate).toLocaleDateString()}</time>
-                      </p>
+                      <>
+                        <span class="sr-only">{new Date(article.content.creationDate).toLocaleDateString()}</span>
+                        <p class="text-sm font-bold uppercase text-accent">
+                          <time datetime={article.content.creationDate}>
+                            {new Date(article.content.creationDate).toLocaleDateString()}
+                          </time>
+                        </p>
+                      </>
                     )}
                   </div>
                 </div>

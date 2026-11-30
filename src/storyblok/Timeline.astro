@@ -1,7 +1,7 @@
 ---
 import { storyblokEditable } from '@storyblok/astro'
 import RichText from './utils/RichText.astro'
-import { Image } from 'astro:assets'
+import Image from './utils/OptimizedImage.astro'
 import InlineSvg from './utils/InlineSvg.astro'
 const { blok } = Astro.props
 
@@ -17,7 +17,7 @@ blok.timeline.map((item) => (item.isSvg = item.image?.filename.endsWith('.svg'))
             <div class="relative z-10 size-6 flex justify-center items-center">
               {item.isSvg && <InlineSvg src={item.image.filename} />}
               {!item.isSvg && item.image.filename && (
-                <Image src={item.image.filename} alt={item.image.alt} layout="constrained" inferSize />
+                <Image src={item.image.filename} alt={item.image.alt} layout="constrained" sizes="24px" inferSize />
               )}
             </div>
           )}

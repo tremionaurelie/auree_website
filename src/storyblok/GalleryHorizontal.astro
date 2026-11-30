@@ -1,6 +1,6 @@
 ---
 import { storyblokEditable } from '@storyblok/astro'
-import { Image } from 'astro:assets'
+import Image from './utils/OptimizedImage.astro'
 import RichText from './utils/RichText.astro'
 const { blok } = Astro.props
 ---
@@ -18,6 +18,7 @@ const { blok } = Astro.props
                 class="rounded-[var(--radius-box)]"
                 priority={img.loading === 'eager' ? true : false}
                 layout="constrained"
+                sizes="(min-width: 1024px) 520px, (min-width: 768px) 400px, 260px"
                 inferSize
               />
             )}

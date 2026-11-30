@@ -1,6 +1,6 @@
 ---
 import { storyblokEditable } from '@storyblok/astro'
-import { Image } from 'astro:assets'
+import Image from './utils/OptimizedImage.astro'
 import InlineSvg from './utils/InlineSvg.astro'
 import Heading from './utils/Heading.astro'
 import RichText from './utils/RichText.astro'
@@ -39,6 +39,7 @@ blok.icons?.map((icon) => {
               alt={icon.image.alt}
               layout="constrained"
               class="w-36 rounded-[var(--radius-box)]"
+              sizes="144px"
               inferSize
             />
           )}
@@ -60,6 +61,7 @@ blok.icons?.map((icon) => {
               class="size-full object-cover object-center rounded-[var(--radius-box)]"
               priority={image.loading === 'eager' ? true : false}
               layout="constrained"
+              sizes="(min-width: 1280px) 296px, (min-width: 768px) 25vw, 50vw"
               inferSize
             />
           )}
