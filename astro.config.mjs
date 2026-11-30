@@ -94,7 +94,7 @@ export default defineConfig({
     imageService: true,
     imagesConfig: {
       minimumCacheTTL: 86400,
-      sizes: [300, 720, 1080, 1560, 1920, 2560],
+      sizes: [300, 720, 1080, 1920],
       remotePatterns: [
         {
           protocol: "https",
