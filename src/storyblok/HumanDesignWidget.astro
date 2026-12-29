@@ -1,0 +1,24 @@
+
+---
+import { storyblokEditable } from '@storyblok/astro'
+const { blok } = Astro.props
+---
+
+<section class="container relative z-[1]" {...storyblokEditable(blok)}>
+  {blok.title && <h2 class="font-bold text-3xl mb-6">{blok.title}</h2>}
+
+  <script
+    is:inline
+    src="https://rosmaryn.pro/widget.js"
+    data-rosmaryn-widget="5b86e4563d55"
+    data-langue="auto"
+    data-cr="1"
+    async></script>
+
+  <p style="margin:10px 0 0;text-align:center;font:inherit;font-size:13px;line-height:1.5;opacity:.85">
+    Élaboré avec <span style="color:#e8578b" aria-hidden="true">♥</span> par
+    <a href="https://rosmaryn.app/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline">Rosmaryn</a>
+  </p>
+
+  <noscript>Active JavaScript pour utiliser le calculateur Human Design.</noscript>
+</section>
