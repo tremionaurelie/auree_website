@@ -57,6 +57,7 @@ export default defineConfig({
         contactForm: "storyblok/ContactForm",
         contactInfo: "storyblok/ContactInfo",
         blocText: "storyblok/BlocText",
+        humanDesignWidget: "storyblok/HumanDesignWidget",
         stepsRows: "storyblok/StepsRows",
         stepsCols: "storyblok/StepsCols",
         testimonialSimple: "storyblok/TestimonialSimple",
